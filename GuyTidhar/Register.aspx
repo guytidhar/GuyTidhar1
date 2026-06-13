@@ -2,85 +2,80 @@
 
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head runat="server">
+<head>
     <meta charset="UTF-8">
-    <title>הרשמה למערכת</title>
-    
-    <script>
-        function validateForm() {
-            var username = document.getElementById('<%= txtUserName.ClientID %>').value;
-            var email = document.getElementById('<%= txtEmail.ClientID %>').value;
-            var pass = document.getElementById('<%= txtPassword.ClientID %>').value;
-            var agree = document.getElementById('<%= chkAgree.ClientID %>').checked;
-
-            if (username.length < 3) {
-                alert("שם משתמש חייב להיות לפחות 3 תווים!");
-                return false;
-            }
-            if (email.indexOf('@') === -1) {
-                alert("כתובת אימייל לא תקינה!");
-                return false;
-            }
-            if (pass.length < 4) {
-                alert("הסיסמה קצרה מדי!");
-                return false;
-            }
-            if (!agree) {
-                alert("עליך לאשר את תנאי השימוש!");
-                return false;
-            }
-            return true;
-        }
-    </script>
+    <title>ריאל מדריד - הרשמה</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f4f7f6; margin: 0; padding: 0; color: #333; }
+        .navbar { background-color: #112E51; padding: 15px; text-align: center; }
+        .navbar a { color: white; text-decoration: none; margin: 0 15px; font-size: 18px; font-weight: bold; }
+        .navbar a:hover { color: #FEBE10; }
+        .form-container { max-width: 500px; margin: 40px auto; padding: 30px; background: white; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h2 { color: #112E51; text-align: center; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: #112E51; }
+        .form-group input[type="text"], .form-group input[type="password"], .form-group select, .form-group textarea { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .radio-group { margin: 10px 0; }
+        .btn-submit { width: 100%; background-color: #112E51; color: white; border: none; padding: 12px; font-size: 16px; font-weight: bold; border-radius: 4px; cursor: pointer; }
+        .btn-submit:hover { background-color: #1d4b80; }
+        .error-msg { color: red; text-align: center; margin-top: 10px; display: block; }
+    </style>
 </head>
-<body style="font-family: Arial, sans-serif; background-color: #f3f4f6; margin: 0; padding: 20px;">
-    <form id="form1" runat="server">
-        
-        <nav style="background: #1f2937; padding: 15px; margin-bottom: 20px;">
-            <a href="Default.aspx" style="color: white; margin-left: 15px; text-decoration: none;">דף בית</a>
-            <a href="About.aspx" style="color: white; margin-left: 15px; text-decoration: none;">אודות</a>
-            <a href="Gallery.aspx" style="color: white; margin-left: 15px; text-decoration: none;">גלריה</a>
-            <a href="Register.aspx" style="color: #10b981; margin-left: 15px; text-decoration: none; font-weight: bold;">הרשמה</a>
-            <a href="Login.aspx" style="color: white; margin-left: 15px; text-decoration: none;">כניסה</a>
-        </nav>
+<body>
 
-        <div style="background: white; max-width: 500px; margin: 0 auto; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-            <h2>הרשמה למרכז הכדורגל</h2>
-            <p><asp:Label ID="lblMsg" runat="server" ForeColor="Red"></asp:Label></p>
-            
-            <label>שם משתמש (ייחודי):</label><br />
-            <asp:TextBox ID="txtUserName" runat="server" Width="100%"></asp:TextBox><br /><br />
+    <div class="navbar">
+        <a href="Default.aspx">דף הבית</a>
+        <a href="About.aspx">אודות</a>
+        <a href="Gallery.aspx">גלריה היסטורית</a>
+        <a href="Register.aspx" style="color: #FEBE10;">הרשמה</a>
+        <a href="Login.aspx">התחברות</a>
+    </div>
 
-            <label>אימייל:</label><br />
-            <asp:TextBox ID="txtEmail" runat="server" Width="100%"></asp:TextBox><br /><br />
+    <div class="form-container">
+        <h2>יצירת חשבון חדש</h2>
+        <form id="form1" runat="server">
+            <div class="form-group">
+                <label>שם משתמש:</label>
+                <asp:TextBox ID="txtUserName" runat="server"></asp:TextBox>
+            </div>
+            <div class="form-group">
+                <label>אימייל:</label>
+                <asp:TextBox ID="txtEmail" runat="server"></asp:TextBox>
+            </div>
+            <div class="form-group">
+                <label>סיסמה:</label>
+                <asp:TextBox ID="txtPassword" runat="server" TextMode="Password"></asp:TextBox>
+            </div>
+            <div class="form-group">
+                <label>שם פרטי:</label>
+                <asp:TextBox ID="txtFirst" runat="server"></asp:TextBox>
+            </div>
+            <div class="form-group">
+                <label>שם משפחה:</label>
+                <asp:TextBox ID="txtLast" runat="server"></asp:TextBox>
+            </div>
+            <div class="radio-group">
+                <label><b>מין:</b></label>
+                <asp:RadioButton ID="rbMale" runat="server" GroupName="Gender" Text="זכר" Checked="true" />
+                <asp:RadioButton ID="rbFemale" runat="server" GroupName="Gender" Text="נקבה" />
+            </div>
+            <div class="form-group">
+                <label>קבוצה אהודה נוספת משלימה:</label>
+                <asp:DropDownList ID="ddlTeam" runat="server">
+                    <asp:ListItem>אין (רק ריאל מדריד!)</asp:ListItem>
+                    <asp:ListItem>מילאן</asp:ListItem>
+                    <asp:ListItem>מנצ'סטר יונייטד</asp:ListItem>
+                    <asp:ListItem>באיירן מינכן</asp:ListItem>
+                </asp:DropDownList>
+            </div>
+            <div class="form-group">
+                <label>קצת עליך:</label>
+                <asp:TextBox ID="txtAbout" runat="server" TextMode="MultiLine" Rows="3"></asp:TextBox>
+            </div>
+            <asp:Button ID="btnRegister" runat="server" Text="הירשם עכשיו" OnClick="btnRegister_Click" CssClass="btn-submit" />
+            <asp:Label ID="lblMsg" runat="server" CssClass="error-msg"></asp:Label>
+        </form>
+    </div>
 
-            <label>סיסמה:</label><br />
-            <asp:TextBox ID="txtPassword" runat="server" TextMode="Password" Width="100%"></asp:TextBox><br /><br />
-
-            <label>שם פרטי:</label><br />
-            <asp:TextBox ID="txtFirst" runat="server" Width="100%"></asp:TextBox><br /><br />
-
-            <label>שם משפחה:</label><br />
-            <asp:TextBox ID="txtLast" runat="server" Width="100%"></asp:TextBox><br /><br />
-
-            <label>מין:</label><br />
-            <asp:RadioButton ID="rbMale" runat="server" GroupName="Gender" Text="זכר" Checked="true" />
-            <asp:RadioButton ID="rbFemale" runat="server" GroupName="Gender" Text="נקבה" /><br /><br />
-
-            <label>קבוצה אהודה:</label><br />
-            <asp:DropDownList ID="ddlTeam" runat="server">
-                <asp:ListItem Text="מכבי תל אביב" Value="MTA"></asp:ListItem>
-                <asp:ListItem Text="מכבי חיפה" Value="MH"></asp:ListItem>
-                <asp:ListItem Text="ריאל מדריד" Value="RM"></asp:ListItem>
-            </asp:DropDownList><br /><br />
-
-            <label>קצת עליך:</label><br />
-            <asp:TextBox ID="txtAbout" runat="server" TextMode="MultiLine" Rows="4" Style="width:100%;"></asp:TextBox><br /><br />
-
-            <asp:CheckBox ID="chkAgree" runat="server" Text="אני מאשר את תנאי האתר" /><br /><br />
-
-            <asp:Button ID="btnRegister" runat="server" Text="הירשם עכשיו" OnClientClick="return validateForm();" OnClick="btnRegister_Click" Style="background: #10b981; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer;" />
-        </div>
-    </form>
 </body>
 </html>

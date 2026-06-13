@@ -2,38 +2,49 @@
 
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head runat="server">
+<head>
     <meta charset="UTF-8">
-    <title>התחברות למערכת</title>
+    <title>ריאל מדריד - התחברות</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f4f7f6; margin: 0; padding: 0; color: #333; }
+        .navbar { background-color: #112E51; padding: 15px; text-align: center; }
+        .navbar a { color: white; text-decoration: none; margin: 0 15px; font-size: 18px; font-weight: bold; }
+        .navbar a:hover { color: #FEBE10; }
+        .form-container { max-width: 400px; margin: 80px auto; padding: 30px; background: white; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); }
+        h2 { color: #112E51; text-align: center; margin-bottom: 20px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: bold; color: #112E51; }
+        .form-group input[type="text"], .form-group input[type="password"] { width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+        .btn-submit { width: 100%; background-color: #112E51; color: white; border: none; padding: 12px; font-size: 16px; font-weight: bold; border-radius: 4px; cursor: pointer; }
+        .btn-submit:hover { background-color: #1d4b80; }
+        .error-msg { color: red; text-align: center; margin-top: 10px; display: block; }
+    </style>
 </head>
-<body style="font-family: Arial, sans-serif; background-color: #f3f4f6; margin: 0; padding: 20px;">
-    <form id="form1" runat="server">
-        
-        <nav style="background: #1f2937; padding: 15px; margin-bottom: 20px;">
-            <a href="Default.aspx" style="color: white; margin-left: 15px; text-decoration: none;">דף בית</a>
-            <a href="About.aspx" style="color: white; margin-left: 15px; text-decoration: none;">אודות</a>
-            <a href="Gallery.aspx" style="color: white; margin-left: 15px; text-decoration: none;">גלריה</a>
-            <% if (Session["user"] == null) { %>
-                <a href="Register.aspx" style="color: white; margin-left: 15px; text-decoration: none;">הרשמה</a>
-                <a href="Login.aspx" style="color: #10b981; margin-left: 15px; text-decoration: none; font-weight: bold;">כניסה</a>
-            <% } else { %>
-                <span style="color: #10b981; margin-left: 15px;">שלום, <%= Session["user"] %></span>
-                <a href="Logout.aspx" style="color: #ef4444; text-decoration: none;">התנתק</a>
-            <% } %>
-        </nav>
+<body>
 
-        <div style="background: white; max-width: 400px; margin: 50px auto; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-            <h2>התחברות לאתר</h2>
-            <p><asp:Label ID="lblMsg" runat="server" ForeColor="Red"></asp:Label></p>
+    <div class="navbar">
+        <a href="Default.aspx">דף הבית</a>
+        <a href="About.aspx">אודות</a>
+        <a href="Gallery.aspx">גלריה היסטורית</a>
+        <a href="Register.aspx">הרשמה</a>
+        <a href="Login.aspx" style="color: #FEBE10;">התחברות</a>
+    </div>
 
-            <label>שם משתמש:</label><br />
-            <asp:TextBox ID="txtUserName" runat="server" Width="100%"></asp:TextBox><br /><br />
+    <div class="form-container">
+        <h2>כניסת משתמשים</h2>
+        <form id="form1" runat="server">
+            <div class="form-group">
+                <label>שם משתמש:</label>
+                <asp:TextBox ID="txtUserName" runat="server"></asp:TextBox>
+            </div>
+            <div class="form-group">
+                <label>סיסמה:</label>
+                <asp:TextBox ID="txtPassword" runat="server" TextMode="Password"></asp:TextBox>
+            </div>
+            <asp:Button ID="btnLogin" runat="server" Text="התחבר" OnClick="btnLogin_Click" CssClass="btn-submit" />
+            <asp:Label ID="lblMsg" runat="server" CssClass="error-msg"></asp:Label>
+        </form>
+    </div>
 
-            <label>סיסמה:</label><br />
-            <asp:TextBox ID="txtPassword" runat="server" TextMode="Password" Width="100%"></asp:TextBox><br /><br />
-
-            <asp:Button ID="btnLogin" runat="server" Text="התחבר" OnClick="btnLogin_Click" Style="background: #1f2937; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; width: 100%;" />
-        </div>
-    </form>
 </body>
 </html>

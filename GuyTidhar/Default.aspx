@@ -2,33 +2,33 @@
 
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head runat="server">
+<head>
     <meta charset="UTF-8">
-    <title>דף הבית - מרכז הכדורגל</title>
+    <title>ריאל מדריד - דף הבית</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f4f7f6; margin: 0; padding: 0; color: #333; }
+        .navbar { background-color: #112E51; padding: 15px; text-align: center; }
+        .navbar a { color: white; text-decoration: none; margin: 0 15px; font-size: 18px; font-weight: bold; }
+        .navbar a:hover { color: #FEBE10; }
+        .container { max-width: 800px; margin: 50px auto; padding: 30px; background: white; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); text-align: center; }
+        h1 { color: #112E51; }
+        .welcome-msg { font-size: 20px; color: #666; margin: 20px 0; }
+    </style>
 </head>
-<body style="font-family: Arial, sans-serif; background-color: #f3f4f6; margin: 0; padding: 20px;">
-    <form id="form1" runat="server">
-        
-        <nav style="background: #1f2937; padding: 15px; margin-bottom: 20px;">
-            <a href="Default.aspx" style="color: #10b981; margin-left: 15px; text-decoration: none; font-weight: bold;">דף בית</a>
-            <a href="About.aspx" style="color: white; margin-left: 15px; text-decoration: none;">אודות</a>
-            <a href="Gallery.aspx" style="color: white; margin-left: 15px; text-decoration: none;">גלריה</a>
-            <% if (Session["user"] == null) { %>
-                <a href="Register.aspx" style="color: white; margin-left: 15px; text-decoration: none;">הרשמה</a>
-                <a href="Login.aspx" style="color: white; margin-left: 15px; text-decoration: none;">כניסה</a>
-            <% } else { %>
-                <span style="color: #10b981; margin-left: 15px;">שלום, <%= Session["user"] %></span>
-                <a href="Logout.aspx" style="color: #ef4444; text-decoration: none;">התנתק</a>
-            <% } %>
-        </nav>
+<body>
 
-        <div style="background: white; max-width: 800px; margin: 0 auto; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center;">
-            <h1>ברוכים הבאים למרכז הכדורגל הדינמי</h1>
-            <p style="font-size: 18px; color: #4b5563;">האתר המוביל לניהול קבוצות, אוהדים וסטטיסטיקות כדורגל בזמן אמת.</p>
-            <hr style="margin: 30px 0; border: 0; border-top: 1px solid #e5e7eb;" />
-            <h3>מה תמצאו באתר?</h3>
-            <p>מערכת הרשמה מאובטחת, אזור אישי לחברים רשומים, וגלריית תמונות מהמגרשים המובילים בעולם.</p>
-        </div>
-    </form>
+    <div class="navbar">
+        <a href="Default.aspx" style="color: #FEBE10;">דף הבית</a>
+        <a href="About.aspx">אודות</a>
+        <a href="Gallery.aspx">גלריה היסטורית</a>
+        <a href="Register.aspx">הרשמה</a>
+        <a href="Login.aspx">התחברות</a>
+    </div>
+
+    <div class="container">
+        <h1>ברוכים הבאים לאתר האוהדים של ריאל מדריד!</h1>
+        <p class="welcome-msg">כאן תוכלו למצוא מידע על המועדון הגדול בעולם, לצפות בגלריית רגעים היסטוריים, להירשם ולהתחבר למערכת.</p>
+    </div>
+
 </body>
 </html>

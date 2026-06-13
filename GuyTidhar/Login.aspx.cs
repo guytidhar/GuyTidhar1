@@ -23,6 +23,7 @@ public partial class Login : System.Web.UI.Page
 
             if (userExists > 0)
             {
+                //להגנה: Session הוא משתנה גלובלי של השרת ששומר את שם המשתמש בזיכרון, וכך האתר יודע שהמשתמש מחובר גם כשהוא עובר לדפים אחרים
                 Session["user"] = txtUserName.Text;
                 Response.Redirect("Default.aspx");
             }

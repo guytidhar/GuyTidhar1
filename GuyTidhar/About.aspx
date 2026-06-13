@@ -2,35 +2,35 @@
 
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
-<head runat="server">
+<head>
     <meta charset="UTF-8">
-    <title>אודות המפתח</title>
+    <title>ריאל מדריד - אודות</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f4f7f6; margin: 0; padding: 0; color: #333; }
+        .navbar { background-color: #112E51; padding: 15px; text-align: center; }
+        .navbar a { color: white; text-decoration: none; margin: 0 15px; font-size: 18px; font-weight: bold; }
+        .navbar a:hover { color: #FEBE10; }
+        .container { max-width: 800px; margin: 50px auto; padding: 30px; background: white; border-radius: 8px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); text-align: center; }
+        h1 { color: #112E51; }
+        .profile-img { width: 200px; height: 200px; border-radius: 50%; object-fit: cover; border: 4px solid #112E51; margin: 20px 0; }
+        p { font-size: 16px; line-height: 1.6; color: #555; }
+    </style>
 </head>
-<body style="font-family: Arial, sans-serif; background-color: #f3f4f6; margin: 0; padding: 20px;">
-    <form id="form1" runat="server">
-        
-        <nav style="background: #1f2937; padding: 15px; margin-bottom: 20px;">
-            <a href="Default.aspx" style="color: white; margin-left: 15px; text-decoration: none;">דף בית</a>
-            <a href="About.aspx" style="color: #10b981; margin-left: 15px; text-decoration: none; font-weight: bold;">אודות</a>
-            <a href="Gallery.aspx" style="color: white; margin-left: 15px; text-decoration: none;">גלריה</a>
-            <% if (Session["user"] == null) { %>
-                <a href="Register.aspx" style="color: white; margin-left: 15px; text-decoration: none;">הרשמה</a>
-                <a href="Login.aspx" style="color: white; margin-left: 15px; text-decoration: none;">כניסה</a>
-            <% } else { %>
-                <span style="color: #10b981; margin-left: 15px;">שלום, <%= Session["user"] %></span>
-                <a href="Logout.aspx" style="color: #ef4444; text-decoration: none;">התנתק</a>
-            <% } %>
-        </nav>
+<body>
 
-        <div style="background: white; max-width: 600px; margin: 0 auto; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); text-align: center;">
-            <h2>אודות מפתח האתר</h2>
-            <br />
-            <img src="me.jpg" alt="תמונת מפתח" style="width: 150px; height: 150px; border-radius: 50%; background-color: #ccc; object-fit: cover;" />
-            <br /><br />
-            <p><strong>שם הסטודנט:</strong> יוסי כהן</p>
-            <p><strong>כיתה / מסלול:</strong> פרויקט גמר פיתוח אתרי אינטרנט ASP.NET</p>
-            <p>אתר זה נבנה כפרויקט סיום המשלב טכנולוגיות צד לקוח וצד שרת, עבודה מול מסדי נתונים רלציוניים (MDF) וניהול הרשאות משתמשים בעזרת Sessions.</p>
-        </div>
-    </form>
+    <div class="navbar">
+        <a href="Default.aspx">דף הבית</a>
+        <a href="About.aspx" style="color: #FEBE10;">אודות</a>
+        <a href="Gallery.aspx">גלריה היסטורית</a>
+        <a href="Register.aspx">הרשמה</a>
+        <a href="Login.aspx">התחברות</a>
+    </div>
+
+    <div class="container">
+        <h1>אודות האתר</h1>
+        <img src="me.jpg" alt="תמונת אודות" class="profile-img" />
+        <p>אתר זה הוקם כפרויקט גמר ומטרתו להציג את ההיסטוריה המפוארת של מועדון הכדורגל ריאל מדריד. המערכת כוללת אפשרות לניהול משתמשים (הרשמה והתחברות) השומרת את הנתונים בבסיס נתונים מקומי, לצד גלריה דינמית של הרגעים הגדולים ביותר של המועדון מאז שנת 1902.</p>
+    </div>
+
 </body>
 </html>

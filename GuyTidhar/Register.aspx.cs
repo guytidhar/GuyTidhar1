@@ -3,6 +3,7 @@ using System.Data.SqlClient;
 
 public partial class Register : System.Web.UI.Page
 {
+    //  להגנה: connStr הוא מחרוזת החיבור שמסבירה לתוכנה איפה נמצא קובץ ה-Database.mdf
     string connStr = @"Data Source=(LocalDB)\MSSQLLocalDB;AttachDbFilename=|DataDirectory|\Database.mdf;Integrated Security=True";
 
     protected void Page_Load(object sender, EventArgs e)
@@ -13,6 +14,7 @@ public partial class Register : System.Web.UI.Page
     {
         using (SqlConnection conn = new SqlConnection(connStr))
         {
+            // שליף להגנה: כאן אני מריץ שאילתת SELECT שסופרת כמה משתמשים יש עם השם הזה. אם המספר גדול מ-0, אני עוצר את ההרשמה ומציג שגיאה
             string checkQuery = "SELECT COUNT(*) FROM Users WHERE UserName = @User";
             SqlCommand checkCmd = new SqlCommand(checkQuery, conn);
             checkCmd.Parameters.AddWithValue("@User", txtUserName.Text);
